@@ -1,43 +1,20 @@
 import React, { useState } from 'react'
-import Sidebar from './components/Sidebar'
-import VideoEditor from './components/VideoEditor'
-import Timeline from './components/Timeline'
-import TopBar from './components/TopBar'
+import { AppShell } from './components/AppShell'
+import { VideoWorkspace } from './components/VideoWorkspace'
+import { AuthProvider } from './contexts/AuthContext'
+import { ProjectProvider } from './contexts/ProjectContext'
 
 function App() {
-  const [currentProject, setCurrentProject] = useState(null)
-  const [videoFile, setVideoFile] = useState(null)
-  const [subtitles, setSubtitles] = useState([])
-  const [isProcessing, setIsProcessing] = useState(false)
-
   return (
-    <div className="h-screen bg-dark-bg text-dark-text flex flex-col overflow-hidden">
-      <TopBar />
-      
-      <div className="flex flex-1 overflow-hidden">
-        <Sidebar 
-          currentProject={currentProject}
-          setCurrentProject={setCurrentProject}
-        />
-        
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <VideoEditor 
-            videoFile={videoFile}
-            setVideoFile={setVideoFile}
-            subtitles={subtitles}
-            setSubtitles={setSubtitles}
-            isProcessing={isProcessing}
-            setIsProcessing={setIsProcessing}
-          />
-          
-          <Timeline 
-            videoFile={videoFile}
-            subtitles={subtitles}
-            setSubtitles={setSubtitles}
-          />
+    <AuthProvider>
+      <ProjectProvider>
+        <div className="min-h-screen bg-dark-bg">
+          <AppShell>
+            <VideoWorkspace />
+          </AppShell>
         </div>
-      </div>
-    </div>
+      </ProjectProvider>
+    </AuthProvider>
   )
 }
 
